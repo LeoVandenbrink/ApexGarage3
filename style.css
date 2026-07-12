@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    user-select: none;
+}
+
+
+header{
+    text-transform: uppercase;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 120px;
+    background: #101d26;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000000;
+}
+
+.logo{
+    font-size: 30px;
+    color: #f8500a;
+    text-decoration: none;
+    font-weight: 900;
+}
+
+nav a{
+    font-size: 18px;
+    color: #f8500a;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 35px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active{
+    color: #dde2e5;
+}
+
+section{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1f2f40;
+    font-size: 100px;
+    color: #fff;
+    font-weight: 700;
+    
+}
+
+
+section:nth-child(odd){
+    background-color: #1a2836;
+}
+
+#home{
+    background-image: url(img/muscular-car-service-worker-repairing-vehicle_146671-19605.avif);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* вот это создаёт эффект параллакса */
+}
+
+h1{
+    color: #f8500a;
+    z-index: 2;
+    text-transform: uppercase;
+    font-size: 150px;
+}
+
+
+p{
+    font-size: 20px;
+}
+
+#collections {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+}
+
+.card {
+    width: 600px;
+    aspect-ratio: 1 / 1; /* это и есть "строго квадрат" */
+    padding: 20px;
+    box-sizing: border-box; /* чтобы padding не увеличивал размер */
+    padding-left: 75px;
+    margin-left: 45px;
+}
+
+.card h2 {
+    margin: 0 0 20px 0;
+    font-size: 60px;
+}
+.carousel{
+    display: flex;
+    width: 300px;
+    height: 500px;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    background-color:#1f2f40;
+}
+
+.carousel-wrapper{
+    width: 178vh;
+    height: 500px;
+    overflow: hidden; /* скрываем всё, что за пределами окна */
+    gap: 40px;
+}
+
+.carousel-track{
+    display: flex;
+    gap: 40px;  
+    width: max-content; /* трек тянется на всю суммарную ширину картинок */
+    animation: spin 30s linear infinite;
+}
+
+.carousel-track img{
+    flex-shrink: 0;
+    width: 300px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+@keyframes spin{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); } /* едем ровно на половину трека — там где начинается дубликат */
+}
+
+#garage{
+    background-color: #1f2f40; /* или какой тебе нужен, вручную, без привязки к nth-child */
+}
+
+
+#collections {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* было left */
+}
+
+#collimg{
+    position: absolute;
+    right: 120px;
+    border-radius: 20px;
+}
+
+footer{
+    position: relative;
+    height: 50vh;
+    background-color: #f8500a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 120px;
+    color: #dde2e5;
+    font-size: 24px;
+    font-weight: 400;
+    will-change: transform;
+    
+}
+
+#location{
+    background-color: #f8500a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+    padding: 100px 120px;
+    min-height: 100vh;
+}
+
+.location-text{
+    flex: 1;
+    max-width: 500px;
+}
+
+.location-text h2{
+    font-size: 60px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #dde2e5;
+    margin-bottom: 10px;
+}
+
+.location-text p{
+    font-size: 18px;
+    line-height: 1.6;
+    color: #dde2e5;
+    font-weight: 300;
+    left: 120px;
+}
+
+.location-map{
+    flex: 1;
+    max-width: 700px;
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden; /* обрезает iframe по скруглённым углам контейнера */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.location-map iframe{
+    display: block;
+}
